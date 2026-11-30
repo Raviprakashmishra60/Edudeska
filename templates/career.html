@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Career, Internships & Hackathons{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>EDU Career &amp; Opportunities</h1>
+    <p class="lead">Hand-curated, <b>100% verified scam-free internships</b>, hackathons, and technical roadmaps tailored for 1st &amp; 2nd year engineering students.</p>
+    <div class="notice" style="border-left: 4px solid var(--accent, #4f46e5); background: rgba(79, 70, 229, 0.08); padding: 12px 16px; border-radius: 6px; margin-top: 14px;">
+      🛡️ <b>EDUDESK Zero-Fee Policy:</b> We permanently blacklist any company or agency asking money from college students for "training fees" or "internship certificates". Every opportunity here is 100% legitimate and free to apply.
+    </div>
+    <div class="chips" id="career-tabs" role="tablist" style="margin-top: 20px;">
+      <button class="chip active" data-tab="internships">Verified Internships</button>
+      <button class="chip" data-tab="hackathons">Hackathons</button>
+      <button class="chip" data-tab="roadmaps">CSE/AI Roadmaps</button>
+      <button class="chip" data-tab="projects">Resume Project Ideas</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Internships Section -->
+    <div id="section-internships" class="career-panel">
+      <div class="section-head" style="margin-bottom: 20px;">
+        <h2>Verified Internships &amp; Research Programs</h2>
+        <p class="muted">Legitimate opportunities suitable for 1st, 2nd &amp; 3rd year engineering students.</p>
+      </div>
+      <div id="internships-grid" class="grid">
+        <div class="skeleton" style="height: 180px;"></div>
+      </div>
+    </div>
+
+    <!-- Hackathons Section -->
+    <div id="section-hackathons" class="career-panel" hidden>
+      <div class="section-head" style="margin-bottom: 20px;">
+        <h2>National &amp; College Hackathons</h2>
+        <p class="muted">Participate, build innovative projects with peers, and win prizes and job interviews.</p>
+      </div>
+      <div id="hackathons-grid" class="grid"></div>
+    </div>
+
+    <!-- Roadmaps Section -->
+    <div id="section-roadmaps" class="career-panel" hidden>
+      <div class="section-head" style="margin-bottom: 20px;">
+        <h2>Technical Skill Roadmaps (1st &amp; 2nd Year)</h2>
+        <p class="muted">Step-by-step learning progression designed for CSE and CSE-AI students.</p>
+      </div>
+      <div id="roadmaps-container" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    </div>
+
+    <!-- Projects Section -->
+    <div id="section-projects" class="career-panel" hidden>
+      <div class="section-head" style="margin-bottom: 20px;">
+        <h2>Resume-Worthy Student Project Ideas</h2>
+        <p class="muted">Projects you can build during 1st &amp; 2nd year to crack tech interviews and showcase on GitHub.</p>
+      </div>
+      <div id="projects-grid" class="grid"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/career.js') }}"></script>
+{% endblock %}
